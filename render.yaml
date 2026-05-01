@@ -1,0 +1,37 @@
+services:
+  # ── Backend API ───────────────────────────────────────────────
+  - type: web
+    name: student-risk-evaluator-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false          # Set manually in Render dashboard
+      - key: HUGGINGFACE_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:///./student_risk.db
+      - key: GROQ_MODEL
+        value: llama3-8b-8192
+      - key: EMBEDDING_MODEL
+        value: sentence-transformers/all-MiniLM-L6-v2
+      - key: CACHE_TTL_SECONDS
+        value: "300"
+      - key: WEIGHT_ATTENDANCE
+        value: "0.30"
+      - key: WEIGHT_RECENT_AVG
+        value: "0.35"
+      - key: WEIGHT_SCORE_SLOPE
+        value: "0.20"
+      - key: WEIGHT_ASSIGNMENT
+        value: "0.15"
+      - key: HIGH_RISK_THRESHOLD
+        value: "60"
+      - key: MEDIUM_RISK_THRESHOLD
+        value: "75"
+      - key: ALLOWED_ORIGINS
+        value: '["*"]'

@@ -1,0 +1,31 @@
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Node.js & React (Frontend)
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+.npm/
+
+# IDEs and OS Files
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+.AppleDouble
+.LSOverride
+
+# Keep the backend/data/ folder tracked because it contains your mock CSV/JSON data!
