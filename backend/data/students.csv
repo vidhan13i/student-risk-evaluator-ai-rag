@@ -1,0 +1,2 @@
+student_id,name,branch,semester,assessment_1,assessment_2,assessment_3,assessment_4,attendance_pct,assignment_score,quiz_score,faculty_note,weak_subjects,subjects_json
+STU1001,Sample Student,Computer Engineering,4,72,68,65,60,78,70,62,,,
